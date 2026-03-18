@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英語脳ハック 164日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+JP:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F5F0;--white:#FFFFFF;--ink:#1A1814;--ink2:#4A4640;--ink3:#8A8480;--rule:#E2DED8;
+  --p1:#2D5016;--p1l:#EAF0E4;--p2:#1A3A5C;--p2l:#E4EBF2;--p3:#6B1F1F;--p3l:#F2E4E4;
+  --gold:#B8860B;--gold-l:#FDF8ED;--r:10px;
+}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans JP',sans-serif;font-weight:300;line-height:1.6;min-height:100vh}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{background:var(--ink);color:#F7F5F0;padding:32px 24px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:28px}
+.logo{font-family:'Playfair Display',serif;font-size:1.2rem;line-height:1.3;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:22px}
+.logo span{color:rgba(255,255,255,0.4);font-size:0.65rem;font-family:'IBM Plex Mono',monospace;display:block;margin-bottom:5px;letter-spacing:.1em}
+.sb-ring{position:relative;width:120px;height:120px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.sb-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,0.08);stroke-width:7}
+.ring-fill{fill:none;stroke:rgba(255,255,255,0.8);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.4,0,.2,1)}
+.ring-inner{text-align:center;position:relative}
+.ring-pct{font-family:'IBM Plex Mono',monospace;font-size:1.6rem;font-weight:500;line-height:1}
+.ring-sub{font-size:0.6rem;color:rgba(255,255,255,0.35);letter-spacing:.08em;margin-top:2px}
+.sb-stats{display:flex;flex-direction:column;gap:10px}
+.sb-stat{background:rgba(255,255,255,0.06);border-radius:8px;padding:12px 14px}
+.sb-stat-num{font-family:'IBM Plex Mono',monospace;font-size:1.5rem;font-weight:500;line-height:1}
+.sb-stat-lbl{font-size:0.65rem;color:rgba(255,255,255,0.38);margin-top:2px}
+.sb-phases{display:flex;flex-direction:column;gap:6px}
+.sb-phase{padding:10px 12px;border-radius:8px;font-size:0.73rem;cursor:pointer;border:1px solid transparent;transition:all .2s}
+.sb-phase:hover{background:rgba(255,255,255,0.07)}
+.sb-phase.active{border-color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.1)}
+.sb-phase-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:middle}
+.sb-phase-name{font-weight:400;vertical-align:middle}
+.sb-phase-date{color:rgba(255,255,255,0.35);font-size:0.62rem;margin-top:2px;padding-left:14px}
+.sb-quote{margin-top:auto;font-size:0.72rem;color:rgba(255,255,255,0.38);line-height:1.75;border-top:1px solid rgba(255,255,255,0.08);padding-top:18px;cursor:pointer}
+.sb-quote em{font-style:italic;color:rgba(255,255,255,0.6)}
+.sb-quote .q-hint{margin-top:6px;font-size:0.58rem;opacity:.4}
+
+/* MAIN */
+.main{padding:40px 44px;overflow-x:hidden}
+@media(max-width:800px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative}.main{padding:24px 20px}}
+
+/* SECTION HEAD */
+.section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+.section-head h2{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:400}
+.section-line{flex:1;height:1px;background:var(--rule)}
+.section-sub{font-size:0.7rem;color:var(--ink3);font-family:'IBM Plex Mono',monospace}
+
+/* PHASE PANELS */
+.phase-panels{margin-bottom:48px}
+.phase-panel{display:none}.phase-panel.active{display:block}
+.phase-banner{border-radius:var(--r);padding:22px 26px;margin-bottom:22px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.ph1-banner{background:var(--p1l);border-left:4px solid var(--p1)}
+.ph2-banner{background:var(--p2l);border-left:4px solid var(--p2)}
+.ph3-banner{background:var(--p3l);border-left:4px solid var(--p3)}
+.phase-banner h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;margin-bottom:4px}
+.phase-banner p{font-size:0.8rem;color:var(--ink2);line-height:1.75}
+.phase-level{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;padding:5px 13px;border-radius:100px;white-space:nowrap;font-weight:500}
+.ph1-level{background:var(--p1);color:#fff}.ph2-level{background:var(--p2);color:#fff}.ph3-level{background:var(--p3);color:#fff}
+
+.menu-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+@media(max-width:600px){.menu-row{grid-template-columns:1fr}}
+.menu-card{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:18px 20px}
+.menu-card-title{font-size:0.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-family:'IBM Plex Mono',monospace;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.menu-row-item{display:grid;grid-template-columns:38px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--rule);align-items:start}
+.menu-row-item:last-child{border-bottom:none;padding-bottom:0}
+.menu-min{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--ink3);padding-top:3px}
+.menu-name{font-size:0.82rem;font-weight:500;margin-bottom:2px}
+.menu-desc{font-size:0.73rem;color:var(--ink2);line-height:1.65}
+
+/* WEEKLY */
+.week-guide{margin-bottom:48px}
+.month-group{margin-bottom:32px}
+.month-label{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.month-label::after{content:'';flex:1;height:1px;background:var(--rule)}
+.week-card{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.week-card-head{display:grid;grid-template-columns:auto 1fr auto 60px auto auto;gap:10px;align-items:center;padding:12px 16px;cursor:pointer;transition:background .15s}
+.week-card-head:hover{background:var(--bg)}
+.week-num{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;background:var(--ink);color:#fff;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.week-range-wrap{}
+.week-range{font-size:0.78rem;font-weight:500}
+.week-theme-label{font-size:0.68rem;color:var(--ink3);margin-top:1px}
+.week-bar{width:60px;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.week-bar-fill{height:100%;border-radius:2px;transition:width .4s}
+.week-pct-label{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--ink3);text-align:right}
+.week-arrow{font-size:0.65rem;color:var(--ink3);transition:transform .2s;min-width:14px;text-align:center}
+.week-card.open .week-arrow{transform:rotate(180deg)}
+.week-body{display:none;padding:0 16px 14px}.week-card.open .week-body{display:block}
+
+.week-focus{background:var(--bg);border-radius:8px;padding:13px 15px;margin-bottom:12px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.focus-icon{font-size:1.2rem;line-height:1;padding-top:2px}
+.focus-title{font-size:0.76rem;font-weight:500;margin-bottom:3px}
+.focus-desc{font-size:0.73rem;color:var(--ink2);line-height:1.7}
+
+.day-row{display:grid;grid-template-columns:80px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--rule)}
+.day-date-label{font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--ink3)}
+.today-row .day-date-label{color:var(--p1);font-weight:500}
+.today-badge{font-size:0.58rem;background:var(--p1);color:#fff;padding:2px 6px;border-radius:3px;font-family:'IBM Plex Mono',monospace;display:inline-block;margin-top:2px}
+.day-type-tag{font-size:0.62rem;margin-top:2px}
+.day-tasks-wrap{display:flex;flex-wrap:wrap;gap:5px}
+.task-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;font-size:0.7rem;border:1px solid var(--rule);background:var(--bg);cursor:pointer;transition:all .15s;user-select:none;white-space:nowrap}
+.task-pill:hover{border-color:var(--ink)}
+.task-pill.done{background:var(--ink);color:#fff;border-color:var(--ink)}
+.all-btn{background:transparent;border:1px solid var(--rule);border-radius:6px;padding:4px 10px;font-size:0.66rem;color:var(--ink3);cursor:pointer;font-family:'IBM Plex Sans JP',sans-serif;transition:all .15s;white-space:nowrap}
+.all-btn:hover{border-color:var(--ink);color:var(--ink)}
+.all-btn.all-done{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* AFTER */
+.after-section{margin-bottom:48px}
+.after-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.after-card{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:18px 20px}
+.after-card-head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.after-icon{font-size:1.2rem}.after-title{font-size:0.82rem;font-weight:500}
+.after-body{font-size:0.77rem;color:var(--ink2);line-height:1.75}
+.after-score{font-family:'IBM Plex Mono',monospace;font-size:1.3rem;font-weight:500;margin:7px 0 3px}
+.after-score-sub{font-size:0.67rem;color:var(--ink3)}
+.toeic-timeline{background:var(--gold-l);border:1px solid rgba(184,134,11,0.35);border-radius:var(--r);padding:18px 22px}
+.toeic-head{font-size:.82rem;font-weight:500;margin-bottom:3px}
+.toeic-sub{font-size:.73rem;color:var(--ink2);margin-bottom:12px}
+.toeic-steps{display:flex;overflow-x:auto;gap:0;border:1px solid rgba(184,134,11,0.25);border-radius:8px;overflow:hidden}
+.t-step{flex:1;min-width:110px;padding:12px 14px;border-right:1px solid rgba(184,134,11,0.2);background:rgba(255,255,255,0.5)}
+.t-step:last-child{border-right:none}
+.t-step-month{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:0.66rem;color:var(--gold);margin-bottom:4px}
+.t-step-desc{font-size:0.72rem;color:var(--ink2);line-height:1.65}
+
+footer{border-top:1px solid var(--rule);padding:22px 0;text-align:center;font-size:0.68rem;color:var(--ink3);font-family:'IBM Plex Mono',monospace}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo"><span>PROGRAM</span>英語脳ハック<br>164日プログラム</div>
+  <div class="sb-ring">
+    <svg viewBox="0 0 100 100">
+      <circle class="ring-bg" cx="50" cy="50" r="42"/>
+      <circle class="ring-fill" id="ringFill" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"/>
+    </svg>
+    <div class="ring-inner">
+      <div class="ring-pct" id="ringPct">0%</div>
+      <div class="ring-sub">PROGRESS</div>
+    </div>
+  </div>
+  <div class="sb-stats">
+    <div class="sb-stat"><div class="sb-stat-num" id="sbDays">0</div><div class="sb-stat-lbl">完了した日数 / 164日</div></div>
+    <div class="sb-stat"><div class="sb-stat-num" id="sbStreak">0日</div><div class="sb-stat-lbl">🔥 連続記録</div></div>
+    <div class="sb-stat"><div class="sb-stat-num" id="sbTasks">0</div><div class="sb-stat-lbl">タスク完了総数</div></div>
+  </div>
+  <div class="sb-phases">
+    <div class="sb-phase active" onclick="switchPhase(1,this)">
+      <span class="sb-phase-dot" style="background:#7CB87C"></span><span class="sb-phase-name">Phase 1 — 音の土台</span>
+      <div class="sb-phase-date">3/21 → 4/30　41日間</div>
+    </div>
+    <div class="sb-phase" onclick="switchPhase(2,this)">
+      <span class="sb-phase-dot" style="background:#7CA8C8"></span><span class="sb-phase-name">Phase 2 — インプット爆増</span>
+      <div class="sb-phase-date">5/1 → 6/30　61日間</div>
+    </div>
+    <div class="sb-phase" onclick="switchPhase(3,this)">
+      <span class="sb-phase-dot" style="background:#C88080"></span><span class="sb-phase-name">Phase 3 — アウトプット解放</span>
+      <div class="sb-phase-date">7/1 → 8/31　62日間</div>
+    </div>
+  </div>
+  <div class="sb-quote" onclick="nextQuote()">
+    <em id="sbQuoteText"></em>
+    <div style="margin-top:5px;font-size:0.62rem;opacity:.5" id="sbQuoteSrc"></div>
+    <div class="q-hint">タップで次へ →</div>
+  </div>
+</aside>
+
+<main class="main">
+
+  <!-- PHASE PANELS -->
+  <div class="phase-panels">
+
+    <div id="pp1" class="phase-panel active">
+      <div class="section-head"><h2>Phase 1 — 音の土台</h2><div class="section-line"></div><div class="section-sub">3/21 → 4/30</div></div>
+      <div class="phase-banner ph1-banner">
+        <div><h3>この41日間でやること</h3>
+        <p>英語の音を「音として」正しく脳にインストールする。日本語の母音は5つ、英語は20以上。この差を埋めないとどれだけ勉強しても聞き取れない耳のままになる。シャドーイングは最初は意味より<strong>音の形を真似ること</strong>に徹する。</p></div>
+        <div class="ph1-level">A2 → A2+</div>
+      </div>
+      <div class="menu-row">
+        <div class="menu-card">
+          <div class="menu-card-title">平日メニュー（60〜90分）</div>
+          <div class="menu-row-item"><div class="menu-min">20分</div><div><div class="menu-name">🔊 音素トレーニング</div><div class="menu-desc">「Sounds: Pronunciation App」でMinimal Pairs練習。ship/sheep, bit/beat, cat/cut。正解率80%超えたら次の音へ</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">25分</div><div><div class="menu-name">🎤 シャドーイング</div><div class="menu-desc">「English with Lucy」入門編。音声を聞きながら0.5秒遅れで口から出す。意味より音の形を真似る。同じ動画を3回繰り返す</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">15分</div><div><div class="menu-name">📇 Anki 単語</div><div class="menu-desc">1日15枚。例文ごと覚える。品詞は気にしない。無料デッキ「Core 2000」推奨</div></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-title">土日祝メニュー（発声なし・45〜60分）</div>
+          <div class="menu-row-item"><div class="menu-min">20分</div><div><div class="menu-name">📱 Duolingo</div><div class="menu-desc">感覚で文法を吸収。気楽にやる。ストリーク維持優先</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">15分</div><div><div class="menu-name">📇 Anki 復習</div><div class="menu-desc">新規追加なし。平日分の定着確認のみ</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">20分</div><div><div class="menu-name">📰 英語記事を黙読</div><div class="menu-desc">NHK World English / BBC Learning English。わからない単語は飛ばして文脈で読む</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pp2" class="phase-panel">
+      <div class="section-head"><h2>Phase 2 — インプット爆増</h2><div class="section-line"></div><div class="section-sub">5/1 → 6/30</div></div>
+      <div class="phase-banner ph2-banner">
+        <div><h3>この61日間でやること</h3>
+        <p>翻訳せずに意味が入ってくる回路を作る。量が正義。シャドーイングに「意味を理解しながら」という条件を加える。飽きたら素材を即変えてOK、続けることが最優先。英語日記はClaudeに添削させる。<strong>文法より流暢さ優先</strong>で書く。</p></div>
+        <div class="ph2-level">A2+ → B1</div>
+      </div>
+      <div class="menu-row">
+        <div class="menu-card">
+          <div class="menu-card-title">平日メニュー（60〜120分）</div>
+          <div class="menu-row-item"><div class="menu-min">30分</div><div><div class="menu-name">🎤 シャドーイング（内容理解込み）</div><div class="menu-desc">TED（6〜10分）またはFriends字幕付き。意味を理解しながら音を真似る。1クリップを3日連続で使う</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">20分</div><div><div class="menu-name">📖 多読</div><div class="menu-desc">Readlangで記事を読む。辞書を引くのは1記事3回まで。文脈で推測する力を鍛える</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">10分</div><div><div class="menu-name">✍️ 英語日記100語</div><div class="menu-desc">今日考えたこと・見たニュースを英語で。Claudeに「添削してください」と貼るだけ</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">10分</div><div><div class="menu-name">📇 Anki</div><div class="menu-desc">Phase1からの継続。忘却曲線を守る</div></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-title">土日祝メニュー（発声なし・60分）</div>
+          <div class="menu-row-item"><div class="menu-min">25分</div><div><div class="menu-name">📺 英語YouTube字幕なし</div><div class="menu-desc">好きなジャンルを英語で。音のパターンを追う訓練。わからなくて正常</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">25分</div><div><div class="menu-name">🔍 英語で調べ物</div><div class="menu-desc">Reuters / BBCで興味ある記事を。和訳してもOK。段階的に「英語で読む」に移行</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">10分</div><div><div class="menu-name">📱 Duolingo</div><div class="menu-desc">継続。ストリーク優先</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pp3" class="phase-panel">
+      <div class="section-head"><h2>Phase 3 — アウトプット解放</h2><div class="section-line"></div><div class="section-sub">7/1 → 8/31</div></div>
+      <div class="phase-banner ph3-banner">
+        <div><h3>この62日間でやること</h3>
+        <p>頭の中にある英語を外に出す。間違えることを恐れない。「<strong>監視脳（合ってるか確認してから話す脳）</strong>」を壊すのが最大の目標。週2回のiTalki会話で間違えながら前に進む経験を積む。この段階で全てが加速し始める。</p></div>
+        <div class="ph3-level">B1 → B1+</div>
+      </div>
+      <div class="menu-row">
+        <div class="menu-card">
+          <div class="menu-card-title">平日メニュー（60〜120分）</div>
+          <div class="menu-row-item"><div class="menu-min">20分</div><div><div class="menu-name">🎤 シャドーイング（難度UP）</div><div class="menu-desc">Suits / NPR / BBC Global News Podcast。スピードと語彙を上げる</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">20分</div><div><div class="menu-name">🗣️ 独り言英語</div><div class="menu-desc">日常動作を英語で実況。「電車乗ってる、今日考えてること、ニュースへの感想」を独り言で。翻訳せず頭から英語で出す</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">週2回30分</div><div><div class="menu-name">💬 iTalki / HelloTalk</div><div class="menu-desc">ネイティブと会話。うまく話せなくて当然。間違えた表現を1つメモして次回使う</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">20分</div><div><div class="menu-name">🎧 ポッドキャスト</div><div class="menu-desc">通勤・家事中に流す。「The English We Speak」（BBC）推奨。6〜7割理解が目標</div></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-title">土日祝メニュー（発声なし・60分）</div>
+          <div class="menu-row-item"><div class="menu-min">30分</div><div><div class="menu-name">📺 ドラマ字幕なし</div><div class="menu-desc">Friends / Suits。音とリズムに集中。7割理解で合格。全部わからなくていい</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">20分</div><div><div class="menu-name">✍️ 英語日記（継続）</div><div class="menu-desc">Phase2から継続。徐々に長く・複雑な内容へ</div></div></div>
+          <div class="menu-row-item"><div class="menu-min">10分</div><div><div class="menu-name">📱 Duolingo</div><div class="menu-desc">継続</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY -->
+  <div class="week-guide">
+    <div class="section-head"><h2>週別チェックリスト</h2><div class="section-line"></div><div class="section-sub">タスクをタップして完了マーク</div></div>
+    <div id="weekList"></div>
+  </div>
+
+  <!-- AFTER 8/31 -->
+  <div class="after-section">
+    <div class="section-head"><h2>8/31以降 — 次のステージ</h2><div class="section-line"></div></div>
+    <div class="after-grid">
+      <div class="after-card">
+        <div class="after-card-head"><span class="after-icon">📊</span><span class="after-title">8/31の到達レベル</span></div>
+        <div class="after-body"><strong>CEFR B1〜B1+</strong>（平均1.5時間ペース）<br><br>✓ 旅行・日常会話が成立<br>✓ 簡単なビジネス英語が読める<br>✓ 映画・ドラマが4〜6割聞き取れる<br>✓ 英語で考え始める瞬間が出てくる</div>
+      </div>
+      <div class="after-card">
+        <div class="after-card-head"><span class="after-icon">🎯</span><span class="after-title">TOEIC — やるべきか？</span></div>
+        <div class="after-body"><strong>やる価値あり。</strong>ただし専用対策が必要。<br><br>対策なし想定：<div class="after-score">550〜650点</div><div class="after-score-sub">対策2ヶ月後</div><div class="after-score" style="color:var(--gold)">700〜750点+</div><div class="after-score-sub">就活・転職・昇格の一般的な基準</div></div>
+      </div>
+      <div class="after-card">
+        <div class="after-card-head"><span class="after-icon">📈</span><span class="after-title">B2到達ロードマップ</span></div>
+        <div class="after-body">B2（ほぼ不自由なし）には総計400〜700時間必要。<br><br>8/31時点で約246時間。残り<strong>150〜450時間</strong>。<br>1日1.5時間継続なら<strong>2027年前半</strong>に到達可能。</div>
+      </div>
+    </div>
+    <div class="toeic-timeline">
+      <div class="toeic-head">📅 TOEIC 推奨スケジュール（9月〜）</div>
+      <div class="toeic-sub">164日プログラム完了後に自然に繋がるプラン</div>
+      <div class="toeic-steps">
+        <div class="t-step"><div class="t-step-month">9月</div><div class="t-step-desc">公式問題集でテスト形式を把握。Part別攻略開始</div></div>
+        <div class="t-step"><div class="t-step-month">10月</div><div class="t-step-desc">Part 5（文法）・Part 7（長文）を集中対策。模試1回</div></div>
+        <div class="t-step"><div class="t-step-month">11月</div><div class="t-step-desc">📝 TOEIC本番受験（目標700〜750）</div></div>
+        <div class="t-step"><div class="t-step-month">12月〜</div><div class="t-step-desc">B2継続学習。Speaking強化でビジネス英語へ</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>英語脳ハック 164日プログラム　3.21 – 8.31, 2026</footer>
+</main>
+</div>
+
+<script>
+const START=new Date('2026-03-21'),END=new Date('2026-08-31');
+const TODAY=(()=>{const d=new Date();d.setHours(0,0,0,0);return d;})();
+const HOLIDAYS=new Set(['2026-03-21','2026-04-29','2026-05-03','2026-05-04','2026-05-05','2026-05-06','2026-07-20','2026-08-11']);
+const PC={'1':'#2D5016','2':'#1A3A5C','3':'#6B1F1F'};
+const WD=['日','月','火','水','木','金','土'];
+function fmt(d){return d.toISOString().split('T')[0];}
+function isWE(d){return d.getDay()===0||d.getDay()===6||HOLIDAYS.has(fmt(d));}
+function ph(d){return d<=new Date('2026-04-30')?1:d<=new Date('2026-06-30')?2:3;}
+
+const WT=[
+  {icon:'👂',t:'音を知る週',d:'日本語と英語の音の違いを体感する。Soundsアプリを入れてMinimal Pairsを毎日20分。ship/sheep、bit/beatを繰り返す。シャドーイングは「English with Lucy #1〜3」。完璧に聞こえなくて当然。'},
+  {icon:'🔊',t:'母音を制する週',d:'英語の母音（æ/ʌ/ɑ）に集中。catとcutを区別できるようになる。シャドーイングは同じ動画を毎日3回繰り返す。Anki 15枚/日を習慣化。'},
+  {icon:'🥁',t:'子音・リズムの週',d:'r/l、th、v/bの区別に取り組む。英語のリズム（強弱アクセント）を意識してシャドーイング。NHK World Englishで記事を1本黙読。'},
+  {icon:'✅',t:'音素 定着確認週',d:'これまでの音素をAnkiで総復習。シャドーイング素材を変えて、音が変わっても追えるか確認。英語記事を1本読んで、前より読みやすくなった感覚を確認する。'},
+  {icon:'🎧',t:'リスニング基礎固め',d:'音素の土台を活かして、文単位でのリスニングへ。English with Lucyを1段階難しいものへ移行。Duolingo毎日継続。'},
+  {icon:'🏁',t:'Phase 1 総まとめ',d:'41日間のPhase 1終了。4月末でシャドーイングの感覚を確認。「音として追えている感覚」が出ていればOK。5月からPhase 2の準備をする。'},
+  {icon:'📖',t:'多読スタート週',d:'Readlangを入れて英語記事を読み始める。1記事辞書引き3回以内ルール開始。TEDで最初のシャドーイング（6〜8分の簡単な講演を選ぶ）。'},
+  {icon:'✍️',t:'英語日記スタート週',d:'毎日100語の英語日記開始。Claudeに「添削してください」と貼るだけ。最初は箇条書きでもOK。内容より継続を優先。'},
+  {icon:'📈',t:'インプット量を増やす週',d:'シャドーイング30分を毎日確実に。TED同じ動画を3日間繰り返してから次へ。多読・Anki・日記の3点セットが回り始めることを確認。'},
+  {icon:'⚡',t:'理解速度を上げる週',d:'多読の時間に「わからなくても先に進む」を意識的に実践。止まって調べる時間を減らす。英語で気になるニュースを1本検索してみる。'},
+  {icon:'🔍',t:'英語で調べ物チャレンジ週',d:'Googleの言語設定を英語に変える。地政学・投資など興味あるトピックを英語で検索して英語記事を読む。和訳してもOK。'},
+  {icon:'🎤',t:'シャドーイング強化週',d:'TEDからFriends字幕付きへ移行。口語表現・省略形（gonna, wanna, kinda）に慣れる。英語日記を継続。'},
+  {icon:'🔄',t:'Phase 2 折り返し',d:'5月が終わる。英語日記1ヶ月継続の節目。序盤と比べて語彙・表現が増えているか確認。'},
+  {icon:'💡',t:'語彙を文脈で増やす週',d:'多読中に出会った単語をその文脈ごとメモ。辞書的な暗記より「使われ方」で覚える。'},
+  {icon:'📺',t:'YouTube没入週',d:'土日に英語YouTubeを字幕なしで30分視聴。好きなジャンルでOK。全部わからなくて当然、音のリズムに慣れることが目的。'},
+  {icon:'🚀',t:'アウトプット準備週',d:'iTalkiアカウント作成・チューター探し。Phase 3に向けて「話す準備」を始める。英語日記の文章を声に出して読む練習（発声できる日のみ）。'},
+  {icon:'🏆',t:'Phase 2 最終週',d:'6/30でPhase 2終了。多読・英語日記・シャドーイングの習慣化を確認。7月からアウトプット中心にシフトする。'},
+  {icon:'💬',t:'iTalki 初回会話週',d:'初めてのiTalki会話セッション。うまく話せなくて当然、それが目的。間違えた表現を1つだけメモして次回使う。独り言英語を1日1回始める。'},
+  {icon:'🗣️',t:'独り言英語定着週',d:'通勤中・家事中に英語で実況。「今乗ってる電車は〇〇線」「今日やること」を英語で言う。シャドーイングはSuitsまたはNPRポッドキャストへ移行。'},
+  {icon:'⚡',t:'会話スピードに慣れる週',d:'ポッドキャスト（NPR/BBC Global News Podcast）を毎日20分。通常速度で6〜7割を目標。わからなくても止めない。'},
+  {icon:'📝',t:'表現ストック週',d:'会話で使えた・使いたかった表現をメモ。英語日記にその表現を使って文を作る。iTalki週2回ペース定着。'},
+  {icon:'🎯',t:'長文対話チャレンジ週',d:'iTalkiで1つのトピック（ニュース・趣味・仕事）について5分以上話し続ける。詰まっても止まらず別の言い方で乗り越える練習。'},
+  {icon:'🔄',t:'Phase 3 折り返し',d:'8月、最終月。「英語で考え始める瞬間」が週に数回出てきているか確認。出てきていれば脳の回路が変わり始めている証拠。'},
+  {icon:'🏁',t:'総仕上げ週',d:'8/31まであと2週間。シャドーイング・独り言・iTalkiの3点セットを毎日確実に。この習慣が9月のTOEIC対策の基盤になる。'},
+  {icon:'🎓',t:'ファイナルウィーク',d:'164日プログラム最終週。8/31に「3/21の自分」との差分を感じる。次のステージ（TOEIC対策・B2継続）へ向けて計画を立てる。'},
+];
+
+function getTasks(p,we){
+  if(we){return p===1?['Duolingo','Anki復習','英語記事（黙読）']:p===2?['YouTube字幕なし','英語で調べ物','Duolingo']:['ドラマ字幕なし','英語日記','Duolingo'];}
+  return p===1?['音素トレーニング','シャドーイング','Anki']:p===2?['シャドーイング','多読','英語日記','Anki']:['シャドーイング','独り言英語','ポッドキャスト'];
+}
+
+let state={};
+try{state=JSON.parse(localStorage.getItem('eng164')||'{}');}catch{}
+function save(){try{localStorage.setItem('eng164',JSON.stringify(state));}catch{}}
+
+function toggleTask(ds,task){if(!state[ds])state[ds]={};state[ds][task]=!state[ds][task];save();renderAll();}
+function checkAllDay(ds,tasks){
+  if(!state[ds])state[ds]={};
+  const all=tasks.every(t=>state[ds][t]);
+  tasks.forEach(t=>{state[ds][t]=!all;});
+  save();renderAll();
+}
+
+function buildWeeks(){
+  const weeks=[];let week=[];
+  let d=new Date(START);
+  while(d<=END){
+    week.push(new Date(d));
+    if(d.getDay()===0||d>=END){weeks.push(week);week=[];}
+    d.setDate(d.getDate()+1);
+  }
+  if(week.length)weeks.push(week);
+  return weeks;
+}
+const allWeeks=buildWeeks();
+
+function computeStats(){
+  let doneTasks=0,doneDays=0,streak=0;
+  let d=new Date(START);
+  while(d<=TODAY&&d<=END){
+    const ds=fmt(d),tasks=getTasks(ph(d),isWE(d));
+    const all=tasks.every(t=>state[ds]&&state[ds][t]);
+    if(all){doneDays++;streak++;}else{streak=0;}
+    tasks.forEach(t=>{if(state[ds]&&state[ds][t])doneTasks++;});
+    d.setDate(d.getDate()+1);
+  }
+  const elapsed=Math.max(0,Math.min(164,Math.floor((TODAY-START)/86400000)+1));
+  return{doneTasks,doneDays,streak,elapsed};
+}
+
+const QQ=[
+  {t:'言語を学ぶとは、世界への窓を一つ増やすことだ。',s:'— チェコのことわざ'},
+  {t:'完璧を待つな。今日の下手な一歩が、明日の流暢さをつくる。',s:'— 言語習得の真理'},
+  {t:'ラップが早口でリズムに乗れるなら、英語も同じ回路で乗れる。',s:'— このプログラムの出発点'},
+  {t:'シャドーイングは翻訳する暇を消す。だから機能する。',s:'— 脳科学的学習論'},
+  {t:'飽きたら別の素材へ。進んでいる限り、逃げではない。',s:'— このプログラムの方針'},
+  {t:"Don't wait until you're fluent to speak. Speak to become fluent.",s:'— 言語教育の原則'},
+  {t:'164日後の自分が今日の自分を見ている。',s:'— 未来の視点'},
+  {t:'習慣は最初は蜘蛛の糸、やがて太い綱になる。',s:'— スペインのことわざ'},
+];
+let qi=Math.floor(Math.random()*QQ.length);
+function nextQuote(){qi=(qi+1)%QQ.length;document.getElementById('sbQuoteText').textContent=QQ[qi].t;document.getElementById('sbQuoteSrc').textContent=QQ[qi].s;}
+
+function switchPhase(n,el){
+  document.querySelectorAll('.sb-phase').forEach(e=>e.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.phase-panel').forEach((p,i)=>p.classList.toggle('active',i===n-1));
+}
+
+function renderAll(){
+  const s=computeStats();
+  const pct=Math.round((s.elapsed/164)*100);
+  const circ=2*Math.PI*42;
+  document.getElementById('ringFill').style.strokeDashoffset=circ-(circ*(pct/100));
+  document.getElementById('ringPct').textContent=pct+'%';
+  document.getElementById('sbDays').textContent=s.doneDays;
+  document.getElementById('sbStreak').textContent=s.streak+'日';
+  document.getElementById('sbTasks').textContent=s.doneTasks;
+  document.getElementById('sbQuoteText').textContent=QQ[qi].t;
+  document.getElementById('sbQuoteSrc').textContent=QQ[qi].s;
+  renderWeeks();
+}
+
+function renderWeeks(){
+  const container=document.getElementById('weekList');
+  container.innerHTML='';
+  let lastMo='',mDiv=null;
+
+  allWeeks.forEach((week,wi)=>{
+    const mo=week[0].toLocaleDateString('ja-JP',{month:'long'});
+    if(mo!==lastMo){lastMo=mo;mDiv=document.createElement('div');mDiv.className='month-group';const ml=document.createElement('div');ml.className='month-label';ml.textContent=mo;mDiv.appendChild(ml);container.appendChild(mDiv);}
+
+    let wT=0,wD=0;
+    week.forEach(d=>{const ds=fmt(d),tasks=getTasks(ph(d),isWE(d));wT+=tasks.length;tasks.forEach(t=>{if(state[ds]&&state[ds][t])wD++;});});
+    const wPct=wT>0?Math.round((wD/wT)*100):0;
+
+    const theme=WT[wi]||{icon:'📅',t:`第${wi+1}週`,d:'今週もコアメニューを継続。'};
+    const phaseNum=ph(week[0]);
+    const color=PC[phaseNum];
+    const hasToday=week.some(d=>fmt(d)===fmt(TODAY));
+    const hasPast=week.some(d=>d<TODAY);
+    const s=week[0],e=week[week.length-1];
+
+    const wc=document.createElement('div');
+    wc.className='week-card'+(hasToday||hasPast?' open':'');
+
+    wc.innerHTML=`
+      <div class="week-card-head" onclick="this.parentElement.classList.toggle('open')">
+        <span class="week-num" style="background:${color}">Week ${wi+1}</span>
+        <div class="week-range-wrap">
+          <div class="week-range">${s.getMonth()+1}/${s.getDate()} 〜 ${e.getMonth()+1}/${e.getDate()}</div>
+          <div class="week-theme-label" style="color:${color}">${theme.icon} ${theme.t}</div>
+        </div>
+        <div class="week-bar"><div class="week-bar-fill" style="width:${wPct}%;background:${color}"></div></div>
+        <div class="week-pct-label">${wPct}%</div>
+        <span class="week-arrow">▾</span>
+      </div>
+      <div class="week-body">
+        <div class="week-focus">
+          <div class="focus-icon">${theme.icon}</div>
+          <div><div class="focus-title">${theme.t} — 今週のフォーカス</div><div class="focus-desc">${theme.d}</div></div>
+        </div>
+        ${week.map(d=>{
+          const ds=fmt(d),p=ph(d),we=isWE(d),tasks=getTasks(p,we);
+          const isToday=ds===fmt(TODAY);
+          const allDone=tasks.every(t=>state[ds]&&state[ds][t]);
+          const wd=WD[d.getDay()],isWEDay=d.getDay()===0||d.getDay()===6||HOLIDAYS.has(ds);
+          return `<div class="day-row${isToday?' today-row':''}">
+            <div>
+              <div class="day-date-label">${d.getMonth()+1}/${d.getDate()}（${wd}）${isToday?'<br><span class="today-badge">TODAY</span>':''}</div>
+              <div class="day-type-tag" style="color:${isWEDay?'#6B1F1F':'#8A8480'}">${we?'🔇 無発声':'🗣️ 発声あり'}</div>
+            </div>
+            <div class="day-tasks-wrap">
+              ${tasks.map(t=>{const done=state[ds]&&state[ds][t];return`<div class="task-pill${done?' done':''}" onclick="toggleTask('${ds}','${t}')">${done?'✓ ':' '}${t}</div>`;}).join('')}
+            </div>
+            <button class="all-btn${allDone?' all-done':''}" onclick="checkAllDay('${ds}',${JSON.stringify(tasks)})">${allDone?'✓ 完了':'全完了'}</button>
+          </div>`;
+        }).join('')}
+      </div>`;
+    mDiv.appendChild(wc);
+  });
+}
+
+renderAll();
+</script>
+</body>
+</html>
